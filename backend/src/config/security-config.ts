@@ -36,3 +36,11 @@ export function assertSecuritySafe(
     );
   }
 }
+
+export function requireJwtSecret(env: NodeJS.ProcessEnv = process.env): string {
+  const secret = env.JWT_SECRET;
+  if (!secret || secret === DEV_JWT_SECRET_SENTINEL) {
+    throw new Error('JWT_SECRET must be set to a private value');
+  }
+  return secret;
+}

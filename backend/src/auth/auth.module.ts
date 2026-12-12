@@ -7,7 +7,7 @@ import { MailerService } from './mailer.service';
 import { JwtAuthGuard } from './jwt-auth.guard';
 import { RolesGuard } from './roles.guard';
 import { SessionRenewInterceptor } from './session-renew.interceptor';
-import { DEV_JWT_SECRET_SENTINEL } from '../config/security-config';
+import { requireJwtSecret } from '../config/security-config';
 
 /**
  * AuthModule is global so JwtAuthGuard / RolesGuard are usable from any
@@ -24,7 +24,7 @@ import { DEV_JWT_SECRET_SENTINEL } from '../config/security-config';
   imports: [
     JwtModule.registerAsync({
       useFactory: () => ({
-        secret: process.env.JWT_SECRET ?? DEV_JWT_SECRET_SENTINEL,
+        secret: requireJwtSecret(),
         signOptions: {
           expiresIn: (process.env.JWT_EXPIRES_IN ?? '7d') as unknown as number,
         },
